@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finansal Sinyal Sistemi - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>💼 Finansal Sinyal Sistemi</h1>
+            <p class="subtitle">Oruç için profesyonel piyasa takip ve sinyal sistemi</p>
+            <div id="lastUpdate"></div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- İstatistikler -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-value" id="totalSignals">-</div>
+                <div class="stat-label">Aktif Sinyal</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🟢</div>
+                <div class="stat-value" id="buySignals">-</div>
+                <div class="stat-label">AL Sinyali</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🔴</div>
+                <div class="stat-value" id="sellSignals">-</div>
+                <div class="stat-label">SAT Sinyali</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-value" id="avgScore">-</div>
+                <div class="stat-label">Ortalama Skor</div>
+            </div>
+        </section>
+
+        <!-- En İyi AL Sinyalleri -->
+        <section class="signals-section">
+            <h2>🟢 En İyi AL Sinyalleri</h2>
+            <div id="buySignalsList" class="signals-list">
+                <p class="loading">Sinyaller yükleniyor...</p>
+            </div>
+        </section>
+
+        <!-- SAT Sinyalleri -->
+        <section class="signals-section">
+            <h2>🔴 SAT Sinyalleri</h2>
+            <div id="sellSignalsList" class="signals-list">
+                <p class="loading">Sinyaller yükleniyor...</p>
+            </div>
+        </section>
+
+        <!-- Backtest Sonuçları -->
+        <section class="backtest-section">
+            <h2>📈 Backtest Performansı</h2>
+            <div id="backtestResults" class="backtest-grid">
+                <div class="backtest-card">
+                    <div class="backtest-label">Toplam Getiri</div>
+                    <div class="backtest-value" id="totalReturn">-</div>
+                </div>
+                <div class="backtest-card">
+                    <div class="backtest-label">Başarı Oranı</div>
+                    <div class="backtest-value" id="winRate">-</div>
+                </div>
+                <div class="backtest-card">
+                    <div class="backtest-label">Toplam İşlem</div>
+                    <div class="backtest-value" id="totalTrades">-</div>
+                </div>
+                <div class="backtest-card">
+                    <div class="backtest-label">Max Drawdown</div>
+                    <div class="backtest-value" id="maxDrawdown">-</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Metodoloji -->
+        <section class="methodology-section">
+            <h2>📚 Metodoloji</h2>
+            <div class="methodology-grid">
+                <div class="method-card">
+                    <h3>Teknik Göstergeler</h3>
+                    <ul>
+                        <li>RSI (14 periyot)</li>
+                        <li>MACD (12, 26, 9)</li>
+                        <li>Bollinger Bands (20, 2σ)</li>
+                        <li>SMA (20, 50)</li>
+                        <li>Hacim Analizi</li>
+                    </ul>
+                </div>
+                <div class="method-card">
+                    <h3>Risk Yönetimi</h3>
+                    <ul>
+                        <li>Stop-Loss: %5</li>
+                        <li>Take-Profit: %15</li>
+                        <li>Maks Pozisyon: %10</li>
+                        <li>Destek/Direnç: 20 gün</li>
+                    </ul>
+                </div>
+                <div class="method-card">
+                    <h3>Sinyal Kriterleri</h3>
+                    <ul>
+                        <li>AL: Skor ≥ 70</li>
+                        <li>SAT: Skor ≤ 30</li>
+                        <li>BEKLE: 30 < Skor < 70</li>
+                        <li>Min. Puan: 60/100</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Uyarı -->
+        <section class="disclaimer">
+            <h3>⚠️ Önemli Uyarı</h3>
+            <p>Bu sistem eğitim ve araştırma amaçlıdır. <strong>Yatırım tavsiyesi değildir.</strong> 
+            Finansal piyasalarda işlem yapmadan önce profesyonel bir danışmana danışın. 
+            Tüm yatırım kararları size aittir ve risk size aittir.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Finansal Sinyal Sistemi - Oruç için özel olarak hazırlandı</p>
+            <p>Son Güncelleme: <span id="footerUpdate">-</span></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
